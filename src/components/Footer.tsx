@@ -18,6 +18,7 @@ export function Footer({ variant: propVariant, onBotClick }: FooterProps) {
         title: "Bot comparador no Telegram",
         content_name: "Bot comparador no Telegram",
         platform: "telegram_bot",
+        destination: "bot",
         placement: "footer",
         variant,
         url: redirects.bot,

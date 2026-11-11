@@ -53,39 +53,33 @@ export function ActionButtons({
         </span>
       </a>
 
-      {/* Linha de Ações Circulares: Telegram e Bot */}
+      {/* Linha de Ações Secundárias: Telegram e comparador */}
       <div className="contact-actions-row" aria-label="Canais secundários e busca">
-        <div className="circle-action-item">
-          <a
-            href={telegramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="circle-action-btn circle-action-btn--telegram"
-            onClick={onTelegramClick}
-            aria-label="Canal Telegram"
-            title="Canal Telegram"
-            id="btn-circle-telegram"
-          >
-            <TelegramIcon size={24} />
-          </a>
-          <span className="circle-action-label">Canal Telegram</span>
-        </div>
+        <a
+          href={telegramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="secondary-action-btn secondary-action-btn--telegram"
+          onClick={onTelegramClick}
+          id="btn-secondary-telegram"
+        >
+          <TelegramIcon size={20} />
+          <span className="secondary-action-btn__label">Canal no Telegram</span>
+        </a>
 
-        <div className="circle-action-item">
-          <a
-            href={botUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="circle-action-btn circle-action-btn--bot"
-            onClick={onBotClick}
-            aria-label="Buscar Cupons"
-            title="Buscar Cupons"
-            id="btn-circle-bot"
-          >
-            <BotIcon size={24} />
-          </a>
-          <span className="circle-action-label">Buscar Cupons</span>
-        </div>
+        <a
+          href={botUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="secondary-action-btn secondary-action-btn--bot"
+          onClick={onBotClick}
+          id="btn-secondary-bot"
+        >
+          <BotIcon size={20} />
+          <span className="secondary-action-btn__label">
+            Comparar preço de outro produto
+          </span>
+        </a>
       </div>
     </section>
   );

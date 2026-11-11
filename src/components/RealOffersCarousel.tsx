@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { realOffersList, redirects, type RealOffer } from "../data/config";
 import { StarIcon } from "./Icons";
 
@@ -10,6 +11,24 @@ export function RealOffersCarousel({
   onCtaClick,
   offers = realOffersList,
 }: RealOffersCarouselProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector<HTMLElement>(".offer-card");
+    const step = card
+      ? card.getBoundingClientRect().width + 12
+      : track.clientWidth * 0.8;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({
+      left: direction * step,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
   return (
     <section
       className="real-offers-section"
@@ -26,46 +45,71 @@ export function RealOffersCarousel({
           </p>
         </div>
 
-        <div className="real-offers__indicator" aria-hidden="true">
-          <span>Deslize</span>
-          <svg
-            viewBox="0 0 16 16"
-            width="12"
-            height="12"
-            fill="currentColor"
-            className="real-offers__indicator-icon"
+        <div className="real-offers__nav">
+          <button
+            type="button"
+            className="real-offers__nav-btn real-offers__nav-btn--prev"
+            aria-label="Oferta anterior"
+            onClick={() => scrollByCard(-1)}
           >
-            <path
-              fillRule="evenodd"
-              d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06z"
-              clipRule="evenodd"
-            />
-          </svg>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path
+                fillRule="evenodd"
+                d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="real-offers__nav-btn"
+            aria-label="Próxima oferta"
+            onClick={() => scrollByCard(1)}
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path
+                fillRule="evenodd"
+                d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </button>
         </div>
       </div>
 
       <div
+        ref={trackRef}
         className="real-offers__track"
         role="region"
-        aria-label="Carrossel com 4 ofertas reais do grupo"
+        aria-label={`Ofertas reais do grupo, ${offers.length} promoções`}
         tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            scrollByCard(1);
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            scrollByCard(-1);
+          }
+        }}
       >
-        {offers.map((offer) => (
+        {offers.map((offer, index) => (
           <a
             key={offer.id}
             href={redirects.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="offer-card"
-            aria-label={`${offer.title} - ${offer.discount} por ${offer.currentPrice}`}
             onClick={() => onCtaClick?.(offer)}
           >
             {/* Imagem do produto com tags */}
             <div className="offer-card__media">
               <img
                 src={offer.image}
-                alt={offer.title}
-                loading="lazy"
+                alt=""
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
+                {...(index === 0 ? { fetchpriority: "high" } : {})}
                 className="offer-card__image"
                 width={280}
                 height={200}

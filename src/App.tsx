@@ -12,7 +12,7 @@ import { Footer } from "./components/Footer";
 import { PlatformIcon } from "./components/Icons";
 
 export default function App() {
-  const variant = getVariant();
+  const [variant, setVariant] = useState<"a" | "b">("a");
   const currentVariant = abVariants[variant];
 
   const [heroOffscreen, setHeroOffscreen] = useState(false);
@@ -47,6 +47,11 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  /* A variante A/B vem da URL, então é aplicada só no cliente depois da hidratação */
+  useEffect(() => {
+    setVariant(getVariant());
+  }, []);
+
   const showSticky = heroOffscreen && !finalVisible;
 
   const handleCtaClick = (placement: "hero" | "sticky" | "final" | "carousel") => {
@@ -56,6 +61,7 @@ export default function App() {
         title: currentVariant.buttonText,
         content_name: currentVariant.buttonText,
         platform: "whatsapp",
+        destination: "whatsapp",
         placement,
         variant,
         url: redirects.whatsapp,
@@ -84,6 +90,7 @@ export default function App() {
         title: "Canal Telegram",
         content_name: "Canal Telegram",
         platform: "telegram",
+        destination: "telegram",
         placement: "circular",
         variant,
         url: redirects.telegram,
@@ -112,6 +119,7 @@ export default function App() {
         title: "Buscar Cupons",
         content_name: "Buscar Cupons",
         platform: "bot",
+        destination: "bot",
         placement: "circular",
         variant,
         url: redirects.bot,
@@ -138,14 +146,9 @@ export default function App() {
   };
 
   return (
-    <div className="desktop-wrapper">
-      <div className="phone-mockup">
-        {/* Entalhe simulado de alto-falante para visual mobile realista */}
-        <div className="phone-speaker" aria-hidden="true" />
-
-        {/* Tela do celular com rolagem suave */}
-        <div className="phone-screen">
-          <main className="page">
+    <>
+      <main className="page">
+        <div className="page__primary">
             {/* 1. Header com Logo e Anel Neon */}
             <Profile />
 
@@ -160,7 +163,9 @@ export default function App() {
 
             {/* 3. Métricas de Confiança: Bento Cards 100% e Zero Spam */}
             <TrustMetrics />
+        </div>
 
+        <div className="page__content">
             {/* 4. Carrossel Interativo com Ofertas Reais do Grupo */}
             <RealOffersCarousel onCtaClick={handleCarouselClick} />
 
@@ -206,10 +211,11 @@ export default function App() {
               </div>
             </section>
 
-            {/* 7. Rodapé com Aviso de Afiliados e Bot Comparador */}
-            <Footer variant={variant} />
-          </main>
         </div>
+      </main>
+
+      {/* 7. Rodapé com Aviso de Afiliados e Bot Comparador */}
+      <Footer variant={variant} />
 
         {/* 8. Botão Fixo no Celular (apenas mobile, ao rolar além do hero) */}
         {showSticky && (
@@ -232,10 +238,8 @@ export default function App() {
             </a>
           </aside>
         )}
-      </div>
-
       <Analytics />
       <SpeedInsights />
-    </div>
+    </>
   );
 }

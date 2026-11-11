@@ -31,6 +31,7 @@ export function Profile({
         <span
           className="profile-verified"
           title="Canal Oficial Verificado"
+          role="img"
           aria-label="Canal Oficial Verificado"
         >
           <VerifiedBadge />
