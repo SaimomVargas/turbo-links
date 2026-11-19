@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { abVariants, brand, getVariant, getUtmParams, redirects } from "./data/config";
 import { Profile } from "./components/Profile";
+import { UrgencyCountdown } from "./components/UrgencyCountdown";
 import { ActionButtons } from "./components/ActionButtons";
 import { TrustMetrics } from "./components/TrustMetrics";
 import { RealOffersCarousel } from "./components/RealOffersCarousel";
@@ -151,6 +152,9 @@ export default function App() {
         <div className="page__primary">
             {/* 1. Header com Logo e Anel Neon */}
             <Profile />
+
+            {/* 1b. Contador de urgência (reinicia em 05:00 a cada acesso) */}
+            <UrgencyCountdown />
 
             {/* 2. Botão Principal WhatsApp + Ações Circulares (Telegram e Bot) */}
             <ActionButtons

@@ -199,6 +199,67 @@ img {
 }
 
 /* ==========================================================================
+   1b. Contador de Urgência (Hero)
+   ========================================================================== */
+
+.urgency-countdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: center;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(216, 255, 0, 0.07);
+  border: 1px solid rgba(216, 255, 0, 0.28);
+  box-shadow: 0 0 18px rgba(216, 255, 0, 0.08);
+  font-size: 0.84rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.urgency-countdown__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  flex-shrink: 0;
+  animation: urgency-dot-pulse 1.6s infinite ease-in-out;
+}
+
+.urgency-countdown__label {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.urgency-countdown__time {
+  color: var(--neon);
+  font-weight: 800;
+  font-size: 0.94rem;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.urgency-countdown--ended .urgency-countdown__label {
+  color: var(--neon);
+  font-weight: 700;
+}
+
+@keyframes urgency-dot-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+/* ==========================================================================
    2. Ações: Botão Principal WhatsApp + Botões Circulares
    ========================================================================== */
 
