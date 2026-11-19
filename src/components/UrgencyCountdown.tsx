@@ -36,7 +36,6 @@ export function UrgencyCountdown() {
       aria-live={ended ? "polite" : "off"}
     >
       <p className="urgency-countdown__title">
-        <span aria-hidden="true">⚡</span>{" "}
         {ended ? "Últimas vagas disponíveis agora" : "Grupo com vagas abertas"}
       </p>
 
