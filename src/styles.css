@@ -203,60 +203,101 @@ img {
    ========================================================================== */
 
 .urgency-countdown {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px 12px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--neon) 0%, #b8f000 100%);
+  color: #07090e;
+  box-shadow: 0 0 28px rgba(216, 255, 0, 0.35);
+  text-align: center;
+  animation: urgency-glow 2.4s infinite ease-in-out;
+}
+
+.urgency-countdown__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.urgency-countdown__row {
+  display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
-  align-self: center;
-  max-width: 100%;
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  background: rgba(216, 255, 0, 0.07);
-  border: 1px solid rgba(216, 255, 0, 0.28);
-  box-shadow: 0 0 18px rgba(216, 255, 0, 0.08);
-  font-size: 0.84rem;
-  line-height: 1.25;
-  text-align: center;
-}
-
-.urgency-countdown__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--neon);
-  box-shadow: 0 0 8px var(--neon);
-  flex-shrink: 0;
-  animation: urgency-dot-pulse 1.6s infinite ease-in-out;
+  gap: 10px;
 }
 
 .urgency-countdown__label {
-  color: var(--text);
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.urgency-countdown__time {
+.urgency-countdown__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.urgency-countdown__block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 48px;
+  padding: 4px 6px 3px;
+  border-radius: 8px;
+  background: #07090e;
   color: var(--neon);
-  font-weight: 800;
-  font-size: 0.94rem;
-  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.urgency-countdown__block strong {
+  font-size: 1.45rem;
+  font-weight: 850;
   font-variant-numeric: tabular-nums;
 }
 
-.urgency-countdown--ended .urgency-countdown__label {
-  color: var(--neon);
-  font-weight: 700;
+.urgency-countdown__block small {
+  margin-top: 2px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
-@keyframes urgency-dot-pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(0.8);
-  }
+.urgency-countdown__sep {
+  font-size: 1.3rem;
+  font-weight: 850;
+  animation: urgency-blink 1s infinite steps(1);
+}
+
+.urgency-countdown__bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 9, 14, 0.2);
+  overflow: hidden;
+}
+
+.urgency-countdown__bar span {
+  display: block;
+  height: 100%;
+  background: #07090e;
+  border-radius: inherit;
+  transition: width 1s linear;
+}
+
+@keyframes urgency-glow {
+  0%, 100% { box-shadow: 0 0 22px rgba(216, 255, 0, 0.3); }
+  50% { box-shadow: 0 0 36px rgba(216, 255, 0, 0.55); }
+}
+
+@keyframes urgency-blink {
+  50% { opacity: 0.25; }
 }
 
 /* ==========================================================================

@@ -25,35 +25,46 @@ export function UrgencyCountdown() {
     return () => window.clearInterval(timerId);
   }, []);
 
-  if (secondsLeft === 0) {
-    return (
-      <div
-        className="urgency-countdown urgency-countdown--ended"
-        role="status"
-        aria-live="polite"
-      >
-        <span className="urgency-countdown__dot" aria-hidden="true" />
-        <span className="urgency-countdown__label">
-          Últimas vagas disponíveis agora
-        </span>
-      </div>
-    );
-  }
+  const ended = secondsLeft === 0;
+  const [minutes, seconds] = formatCountdown(secondsLeft).split(":");
+  const progress = (secondsLeft / INITIAL_SECONDS) * 100;
 
   return (
     <div
-      className="urgency-countdown"
-      role="timer"
-      aria-live="off"
-      aria-label="Vagas liberadas no grupo por tempo limitado"
+      className={`urgency-countdown${ended ? " urgency-countdown--ended" : ""}`}
+      role={ended ? "status" : "timer"}
+      aria-live={ended ? "polite" : "off"}
     >
-      <span className="urgency-countdown__dot" aria-hidden="true" />
-      <span className="urgency-countdown__label">
-        Vagas liberadas no grupo por:
-      </span>
-      <strong className="urgency-countdown__time">
-        {formatCountdown(secondsLeft)}
-      </strong>
+      <p className="urgency-countdown__title">
+        <span aria-hidden="true">⚡</span>{" "}
+        {ended ? "Últimas vagas disponíveis agora" : "Grupo com vagas abertas"}
+      </p>
+
+      <div className="urgency-countdown__row">
+        <span className="urgency-countdown__label">
+          {ended ? "Entre agora antes que feche" : "Entre antes que feche:"}
+        </span>
+        {!ended && (
+          <span
+            className="urgency-countdown__clock"
+            aria-label={`${Number(minutes)} minutos e ${Number(seconds)} segundos`}
+          >
+            <span className="urgency-countdown__block" aria-hidden="true">
+              <strong>{minutes}</strong>
+              <small>min</small>
+            </span>
+            <span className="urgency-countdown__sep" aria-hidden="true">:</span>
+            <span className="urgency-countdown__block" aria-hidden="true">
+              <strong>{seconds}</strong>
+              <small>seg</small>
+            </span>
+          </span>
+        )}
+      </div>
+
+      <div className="urgency-countdown__bar" aria-hidden="true">
+        <span style={{ width: `${progress}%` }} />
+      </div>
     </div>
   );
 }
